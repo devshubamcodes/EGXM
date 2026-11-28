@@ -3,135 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>EGXM | Subjects</title>
-
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #020b18;
-            color: white;
-            text-align: center;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
+        body {
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.08), transparent 40%),
+                        #06110d;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
         nav {
-            height: 70px;
+            height: 75px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 7%;
-            border-bottom: 1px solid #1b2938;
+            background: rgba(6, 17, 13, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #168cff;
-    text-decoration: none;
-}
-
-        .home {
-            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
             text-decoration: none;
+            color: #f8fafc;
         }
 
+        .logo-icon {
+            font-size: 28px;
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.4));
+        }
+
+        .logo span:last-child {
+            color: #10b981;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-left: 24px;
+        }
+
+        .nav-links a:hover {
+            color: #10b981;
+        }
+
+        /* CONTAINER */
         .container {
-            padding: 70px 20px;
+            max-width: 950px;
+            margin: 60px auto 80px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            color: #34d399;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
         }
 
         h1 {
-            font-size: 40px;
-            margin-bottom: 10px;
+            font-size: 44px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(180deg, #ffffff 40%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        p {
-            color: #aebdce;
-            margin-bottom: 45px;
+        .subtitle {
+            color: #94a3b8;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.5;
         }
 
-        .subjects {
+        /* SUBJECTS CARDS GRID */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            text-align: left;
+        }
+
+        .subject-card {
+            background: rgba(11, 26, 20, 0.75);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 20px;
+            padding: 36px 30px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
             display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .subject {
-    width: 220px;
-    padding: 35px 20px;
-    background: #0d1a2b;
-    border: 1px solid #26384d;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: 0.2s;
-
-    /* Link ki default styling remove */
-    text-decoration: none;
-    color: white;
-    display: block;
-}
-
-.subject:hover {
-    border-color: #168cff;
-}
-
-        .subject:hover {
-            border-color: #168cff;
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, #34d399);
         }
 
-        .subject h2 {
-            margin-bottom: 10px;
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: #10b981;
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.25);
+            background: rgba(11, 26, 20, 0.95);
         }
 
-        .subject p {
-            margin: 0;
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .card-icon {
+            font-size: 46px;
+        }
+
+        .difficulty-pill {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .subject-card h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+
+        .subject-card p {
+            color: #94a3b8;
             font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        .card-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .badge-item {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 5px 14px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #a7f3d0;
+        }
+
+        .card-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 700;
+            color: #10b981;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* CREATOR CREDIT */
+        .credit-banner {
+            text-align: center;
+            margin-top: 50px;
+            padding: 24px 20px;
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .credit-banner .quote {
+            color: #94a3b8;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .credit-banner .credit {
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .credit-banner .credit span {
+            color: #10b981;
+            font-weight: 800;
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .subjects-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 32px; }
         }
     </style>
 </head>
-
 <body>
 
+    <!-- NAVBAR -->
     <nav>
-        <a href="index.html" class="logo">EGXM</a>
-
-        <a href="index.html" class="home">
-            Home
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>EGXM</span>
         </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html" style="color: #10b981;">Subjects</a>
+            <a href="about.html">About</a>
+        </div>
     </nav>
 
-
+    <!-- CONTENT -->
     <div class="container">
-
+        <div class="badge-pill">
+            <span>TERMINAL SUBJECTS</span>
+        </div>
         <h1>Choose Subject</h1>
+        <p class="subtitle">Select a programming language to practice topic-wise questions, test your knowledge, and review solutions.</p>
 
-        <p>
-            Select a subject to start your practice.
-        </p>
+        <div class="subjects-grid">
+            <!-- C Programming Card -->
+            <a href="c-topics.html" class="subject-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-icon">📘</span>
+                        <span class="difficulty-pill">All Skill Levels</span>
+                    </div>
+                    <h2>C Programming</h2>
+                    <p>Procedural programming foundation: syntax, memory, conditionals, loops, functions, structures, pointers, and arrays.</p>
+                    
+                    <div class="card-badges">
+                        <span class="badge-item">10 Topics</span>
+                        <span class="badge-item">650 Questions</span>
+                        <span class="badge-item">Instant Results</span>
+                    </div>
+                </div>
 
-
-        <div class="subjects">
-
-           <a href="c-topics.html" class="subject">
-          <h2>💻 C Programming</h2>
-          <p>Practice C programming questions.</p>
+                <div class="card-action">
+                    <span>View C Topics (10 Topics)</span>
+                    <span>→</span>
+                </div>
             </a>
 
+            <!-- Python Programming Card -->
+            <a href="python-topics.html" class="subject-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-icon">🐍</span>
+                        <span class="difficulty-pill">Beginner to Intermediate</span>
+                    </div>
+                    <h2>Python Programming</h2>
+                    <p>Modern scripting & universal syllabus: variables, operators, if-else, while/for loops, strings, lists, tuples, dictionaries, and sets.</p>
+                    
+                    <div class="card-badges">
+                        <span class="badge-item">6 Topics</span>
+                        <span class="badge-item">300 Questions</span>
+                        <span class="badge-item">Instant Results</span>
+                    </div>
+                </div>
 
-            <div class="subject">
-                <h2>📐 Mathematics</h2>
-                <p>Practice engineering mathematics.</p>
-            </div>
-
-
-            <div class="subject">
-                <h2>⚡ Physics</h2>
-                <p>Practice physics questions.</p>
-            </div>
-
+                <div class="card-action">
+                    <span>View Python Topics (6 Topics)</span>
+                    <span>→</span>
+                </div>
+            </a>
         </div>
 
+        <!-- CREATOR CREDIT -->
+        <div class="credit-banner">
+            <p class="quote">"THORA TO MEHNAT KRLE, BAKI TO EGXM KRDEGA" - EGXM</p>
+            <p class="credit">Created with ❤️ by <span>Shubham Kumar</span></p>
+        </div>
     </div>
 
 </body>

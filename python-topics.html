@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGXM | Python Programming Topics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.08), transparent 40%),
+                        #06110d;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            background: rgba(6, 17, 13, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #f8fafc;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.4));
+        }
+
+        .logo span:last-child {
+            color: #10b981;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-left: 24px;
+        }
+
+        .nav-links a:hover {
+            color: #10b981;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1050px;
+            margin: 50px auto 80px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            color: #34d399;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .breadcrumb:hover {
+            background: rgba(16, 185, 129, 0.25);
+            transform: translateY(-1px);
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            background: linear-gradient(180deg, #ffffff 40%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 16px;
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+
+        /* TOPICS GRID */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+            text-align: left;
+        }
+
+        .topic-card {
+            background: rgba(11, 26, 20, 0.75);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 18px;
+            padding: 26px 22px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-color: #10b981;
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
+            background: rgba(11, 26, 20, 0.95);
+        }
+
+        .topic-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .topic-icon {
+            font-size: 36px;
+            background: rgba(6, 17, 13, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .diff-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .diff-beginner {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+
+        .diff-intermediate {
+            background: rgba(234, 179, 8, 0.12);
+            border-color: rgba(234, 179, 8, 0.3);
+            color: #facc15;
+        }
+
+        .topic-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+
+        .topic-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .topic-meta {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .meta-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.1);
+            color: #a7f3d0;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .topic-footer {
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .score-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        .score-badge.mastered {
+            color: #10b981;
+        }
+
+        .score-badge.passed {
+            color: #34d399;
+        }
+
+        .action-arrow {
+            font-size: 14px;
+            color: #10b981;
+            font-weight: 800;
+        }
+
+        /* CREATOR CREDIT */
+        .credit-banner {
+            text-align: center;
+            margin-top: 50px;
+            padding: 24px 20px;
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .credit-banner .quote {
+            color: #94a3b8;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .credit-banner .credit {
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .credit-banner .credit span {
+            color: #10b981;
+            font-weight: 800;
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .topics-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>EGXM</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html" style="color: #10b981;">Subjects</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <a href="subjects.html" class="breadcrumb">← Back to Subjects</a>
+        <h1>Python Programming Topics</h1>
+        <p class="subtitle">Universal Python fundamentals from basic syntax up to dictionaries and sets. 6 topics with 300 curated questions.</p>
+
+        <!-- TOPICS GRID -->
+        <div class="topics-grid">
+            <!-- 1. Basics & Variables -->
+            <a href="quiz.html?topic=py-basics" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">🐍</span>
+                        <span class="diff-tag diff-beginner">Beginner</span>
+                    </div>
+                    <h3 class="topic-title">Basics & Variables</h3>
+                    <p class="topic-desc">Syntax, print/input, comments, int, float, str, type casting, and variable scoping.</p>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_py-basics">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
+            </a>
+
+            <!-- 2. Operators -->
+            <a href="quiz.html?topic=py-operators" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">⚡</span>
+                        <span class="diff-tag diff-beginner">Beginner</span>
+                    </div>
+                    <h3 class="topic-title">Operators</h3>
+                    <p class="topic-desc">Arithmetic, floor division, modulus, logical, membership (in/not in), and identity (is).</p>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_py-operators">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
+            </a>
+
+            <!-- 3. If-Else & Loops -->
+            <a href="quiz.html?topic=py-control-flow" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">🔀</span>
+                        <span class="diff-tag diff-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="topic-title">If-Else & Loops</h3>
+                    <p class="topic-desc">if-elif-else, while loops, for range(), break, continue, pass, and loop with else.</p>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_py-control-flow">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
+            </a>
+
+            <!-- 4. Strings -->
+            <a href="quiz.html?topic=py-strings" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">🔤</span>
+                        <span class="diff-tag diff-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="topic-title">Strings</h3>
+                    <p class="topic-desc">Indexing, slicing [::], formatting f-strings, methods: split, join, strip, find, and immutability.</p>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_py-strings">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
+            </a>
+
+            <!-- 5. Lists & Tuples -->
+            <a href="quiz.html?topic=py-lists-tuples" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">📋</span>
+                        <span class="diff-tag diff-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="topic-title">Lists & Tuples</h3>
+                    <p class="topic-desc">List operations: append, extend, pop, sort, list comprehensions, tuple packing & immutability.</p>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_py-lists-tuples">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
+            </a>
+
+            <!-- 6. Dictionaries & Sets -->
+            <a href="quiz.html?topic=py-dicts-sets" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">📚</span>
+                        <span class="diff-tag diff-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="topic-title">Dictionaries & Sets</h3>
+                    <p class="topic-desc">Key-value pairs, get(), keys(), values(), set operations (union, intersection, difference), and uniqueness.</p>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_py-dicts-sets">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- CREATOR CREDIT -->
+        <div class="credit-banner">
+            <p class="quote">"THORA TO MEHNAT KRLE, BAKI TO EGXM KRDEGA" - EGXM</p>
+            <p class="credit">Created with ❤️ by <span>Shubham Kumar</span></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const pyTopics = [
+                "py-basics", "py-operators", "py-control-flow",
+                "py-strings", "py-lists-tuples", "py-dicts-sets"
+            ];
+
+            pyTopics.forEach(t => {
+                const el = document.getElementById("badge_" + t);
+                const score = localStorage.getItem("egxm_highscore_" + t);
+                if (score !== null) {
+                    const num = parseFloat(score);
+                    if (num >= 90) {
+                        el.innerText = `⭐ ${num}% Best`;
+                        el.className = "score-badge mastered";
+                    } else if (num >= 60) {
+                        el.innerText = `✓ ${num}% Cleared`;
+                        el.className = "score-badge passed";
+                    } else {
+                        el.innerText = `${num}% Best`;
+                        el.className = "score-badge";
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

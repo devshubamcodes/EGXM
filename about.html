@@ -3,183 +3,337 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>EGXM | About</title>
-
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
-        .credit {
-    text-align: center;
-    margin-top: 45px;
-    padding-bottom: 20px;
-    color: #7f91a5;
-    font-size: 14px;
-}
-
-.credit span {
-    color: #168cff;
-    font-weight: bold;
-}
 
         body {
-            background: #020b18;
-            color: white;
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.08), transparent 40%),
+                        #06110d;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding-bottom: 70px;
         }
 
+        /* NAVBAR */
         nav {
-            height: 70px;
+            height: 75px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 7%;
-            border-bottom: 1px solid #1b2938;
+            background: rgba(6, 17, 13, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .logo {
-            color: #168cff;
-            font-size: 25px;
-            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
             text-decoration: none;
+            color: #f8fafc;
         }
 
-        .home {
-            color: white;
-            text-decoration: none;
+        .logo-icon {
+            font-size: 28px;
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.4));
         }
 
+        .logo span:last-child {
+            color: #10b981;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-left: 24px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #10b981;
+        }
+
+        /* CONTAINER */
         .container {
-            max-width: 850px;
-            margin: 70px auto;
-            padding: 20px;
+            max-width: 880px;
+            margin: 50px auto 0;
+            padding: 0 20px;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            color: #34d399;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
         }
 
         h1 {
-            font-size: 45px;
-            color: #168cff;
-            margin-bottom: 10px;
+            font-size: 44px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(180deg, #ffffff 40%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .tagline {
-            font-size: 22px;
+            font-size: 18px;
+            color: #94a3b8;
             margin-bottom: 40px;
+            line-height: 1.5;
         }
 
-        .section {
-            background: #0d1a2b;
-            border: 1px solid #26384d;
+        /* SECTION CARDS */
+        .card {
+            background: rgba(11, 26, 20, 0.75);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 18px;
+            padding: 30px 28px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* STATS COUNTER GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: rgba(6, 17, 13, 0.75);
+            border: 1px solid rgba(16, 185, 129, 0.18);
             border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 25px;
+            padding: 16px;
+            text-align: center;
         }
 
-        .section h2 {
-            margin-bottom: 15px;
+        .stat-box .num {
+            font-size: 26px;
+            font-weight: 900;
+            color: #10b981;
+            display: block;
         }
 
-        .section p {
-            color: #b8c5d3;
+        .stat-box .lbl {
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        /* SYLLABUS LIST */
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .curr-box {
+            background: rgba(6, 17, 13, 0.6);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .curr-box h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+
+        .curr-box ul {
+            padding-left: 20px;
+            color: #cbd5e1;
+            font-size: 14px;
             line-height: 1.7;
         }
 
-        .section ul {
-            color: #b8c5d3;
-            line-height: 2;
-            padding-left: 25px;
+        /* CREATOR CREDIT */
+        .credit-banner {
+            text-align: center;
+            margin-top: 50px;
+            padding: 24px 20px;
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
         }
 
-        .highlight {
-            color: #168cff;
+        .credit-banner .quote {
+            color: #94a3b8;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .credit-banner .credit {
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .credit-banner .credit span {
+            color: #10b981;
+            font-weight: 800;
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
+
+        @media (max-width: 650px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .curriculum-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 32px; }
         }
     </style>
 </head>
-
 <body>
 
+    <!-- NAVBAR -->
     <nav>
-
         <a href="index.html" class="logo">
-            EGXM
+            <span class="logo-icon">🎓</span>
+            <span>EGXM</span>
         </a>
 
-        <a href="index.html" class="home">
-            Home
-        </a>
-
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Subjects</a>
+            <a href="about.html" class="active">About</a>
+        </div>
     </nav>
 
-
+    <!-- CONTENT -->
     <div class="container">
-
+        <div class="badge-pill">
+            <span>ABOUT PLATFORM</span>
+        </div>
         <h1>About EGXM</h1>
+        <p class="tagline">A focused, distraction-free multiple choice question practice platform designed to build strong programming fundamentals through real question practice.</p>
 
-        <div class="tagline">
-            Kuch To Kar.<span class="highlight">To Perform Kal.</span>
+        <!-- STATS -->
+        <div class="card">
+            <h2>📊 Platform Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="num">950+</span>
+                    <span class="lbl">Total MCQs</span>
+                </div>
+                <div class="stat-box">
+                    <span class="num">16</span>
+                    <span class="lbl">Core Topics</span>
+                </div>
+                <div class="stat-box">
+                    <span class="num">Instant</span>
+                    <span class="lbl">Feedback</span>
+                </div>
+                <div class="stat-box">
+                    <span class="num">100%</span>
+                    <span class="lbl">Free Forever</span>
+                </div>
+            </div>
+            <p>Every single question has been hand-selected and verified to test actual syntax, logic, common pitfalls, and foundational programming concepts.</p>
         </div>
 
-
-        <div class="section">
-
-            <h2>What is EGXM?</h2>
-
-            <p>
-                EGXM is a simple practice platform designed to help
-                students improve their programming skills through
-                practice questions and quizzes.
-            </p>
-
+        <!-- WHAT EGXM OFFERS -->
+        <div class="card">
+            <h2>💡 What EGXM Offers</h2>
+            <p><strong>• Topic-wise segregation:</strong> Choose specific topics like Loops, Pointers, Functions, or Python Lists to target your weak areas.</p>
+            <p><strong>• Instant answer verification:</strong> Immediately see green/red answer highlighting with the correct option clearly explained.</p>
+            <p><strong>• Full Answer Review:</strong> After completing a quiz, open the full review list to inspect all questions, your selected choices, and correct solutions.</p>
+            <p><strong>• Best Score Tracking:</strong> Best scores are automatically stored on your browser so you can monitor your improvement over time.</p>
         </div>
 
+        <!-- CURRICULUM -->
+        <div class="card">
+            <h2>📚 Universal Syllabus Covered</h2>
+            <div class="curriculum-grid">
+                <div class="curr-box">
+                    <h3>📘 C Programming (650 MCQs)</h3>
+                    <ul>
+                        <li>Basics (100 Questions)</li>
+                        <li>Variables & Data Types (100 Questions)</li>
+                        <li>Operators (100 Questions)</li>
+                        <li>Input / Output (50 Questions)</li>
+                        <li>If-Else & Switch (50 Questions)</li>
+                        <li>Loops (50 Questions)</li>
+                        <li>Functions & Recursion (50 Questions)</li>
+                        <li>Structures & Unions (50 Questions)</li>
+                        <li>Arrays & Strings (50 Questions)</li>
+                        <li>Pointers & Memory (50 Questions)</li>
+                    </ul>
+                </div>
 
-        <div class="section">
-
-            <h2>🎯 Our Goal</h2>
-
-            <p>
-                Our goal is to make regular programming practice
-                simple, accessible, and useful for students.
-            </p>
-
+                <div class="curr-box">
+                    <h3>🐍 Python Programming (300 MCQs)</h3>
+                    <ul>
+                        <li>Basics & Variables (50 Questions)</li>
+                        <li>Operators & Expressions (50 Questions)</li>
+                        <li>If-Else & Loops (50 Questions)</li>
+                        <li>Strings & Slicing (50 Questions)</li>
+                        <li>Lists & Tuples (50 Questions)</li>
+                        <li>Dictionaries & Sets (50 Questions)</li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
-
-        <div class="section">
-
-            <h2>📚 What EGXM Currently Offers</h2>
-
-            <ul>
-                <li>C Programming practice questions</li>
-                <li>Simple quiz interface</li>
-                <li>Practice-based learning</li>
-                <li>Student-friendly design</li>
-            </ul>
-
-       
-</div>
-
+        <!-- CREATOR CREDIT -->
+        <div class="credit-banner">
+            <p class="quote">"THORA TO MEHNAT KRLE, BAKI TO EGXM KRDEGA" - EGXM</p>
+            <p class="credit">Created with ❤️ by <span>Shubham Kumar</span></p>
         </div>
-
-
-        <div class="section">
-
-            <h2>🚀 Future Vision</h2>
-
-            <p>
-                EGXM can gradually expand with more subjects,
-                larger question banks, performance tracking,
-                and other useful learning features.
-            </p>
-
-        </div>
-
     </div>
-    
-         <div class="credit">
-    Created with ❤️ by <span>Shubham Kumar</span>
 
 </body>
 </html>

@@ -3,249 +3,511 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>EGXM | C Programming Topics</title>
-
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
         body {
-            background: #020b18;
-            color: white;
-            text-align: center;
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.08), transparent 40%),
+                        #06110d;
+            color: #f8fafc;
             min-height: 100vh;
         }
 
         /* NAVBAR */
         nav {
-            height: 70px;
+            height: 75px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 7%;
-            border-bottom: 1px solid #1b2938;
+            background: rgba(6, 17, 13, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #168cff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
             text-decoration: none;
+            color: #f8fafc;
         }
 
-        .home {
-            color: white;
+        .logo-icon {
+            font-size: 28px;
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.4));
+        }
+
+        .logo span:last-child {
+            color: #10b981;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
             text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-left: 24px;
         }
 
-        .home:hover {
-            color: #168cff;
+        .nav-links a:hover {
+            color: #10b981;
         }
 
-        /* MAIN */
+        /* CONTAINER */
         .container {
-            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 50px auto 80px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            color: #34d399;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .breadcrumb:hover {
+            background: rgba(16, 185, 129, 0.25);
+            transform: translateY(-1px);
         }
 
         h1 {
             font-size: 42px;
-            margin-bottom: 12px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            background: linear-gradient(180deg, #ffffff 40%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .subtitle {
-            color: #aebdce;
-            margin-bottom: 45px;
+            color: #94a3b8;
+            font-size: 16px;
+            max-width: 650px;
+            margin: 0 auto 40px;
         }
 
-        /* TOPICS */
-        .topics {
-            max-width: 1000px;
-            margin: auto;
+        /* TOPICS GRID */
+        .topics-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 20px;
+            text-align: left;
         }
 
-        .topic {
-            display: block;
-            padding: 30px 15px;
-            background: #0d1a2b;
-            border: 1px solid #26384d;
-            border-radius: 14px;
-            color: white;
+        .topic-card {
+            background: rgba(11, 26, 20, 0.75);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 18px;
+            padding: 24px 20px;
             text-decoration: none;
-            transition: 0.25s;
+            color: white;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .topic:hover {
+        .topic-card:hover {
             transform: translateY(-5px);
-            border-color: #168cff;
-            background: #102238;
+            border-color: #10b981;
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
+            background: rgba(11, 26, 20, 0.95);
+        }
+
+        .topic-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 14px;
         }
 
         .topic-icon {
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-
-        .topic h2 {
-            font-size: 18px;
-            margin-bottom: 8px;
-        }
-
-        .topic p {
-            color: #aebdce;
-            font-size: 13px;
-            margin: 0;
-        }
-
-        /* BACK BUTTON */
-        .back {
+            font-size: 34px;
+            background: rgba(6, 17, 13, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 8px;
+            border-radius: 12px;
             display: inline-block;
-            margin-top: 45px;
-            color: #aebdce;
-            text-decoration: none;
+        }
+
+        .diff-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .diff-beginner {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+
+        .diff-intermediate {
+            background: rgba(234, 179, 8, 0.12);
+            border-color: rgba(234, 179, 8, 0.3);
+            color: #facc15;
+        }
+
+        .diff-advanced {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+
+        .topic-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+
+        .topic-meta {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .meta-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.1);
+            color: #a7f3d0;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .topic-footer {
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .score-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        .score-badge.mastered {
+            color: #10b981;
+        }
+
+        .score-badge.passed {
+            color: #34d399;
+        }
+
+        .action-arrow {
             font-size: 14px;
+            color: #10b981;
+            font-weight: 800;
         }
 
-        .back:hover {
-            color: #168cff;
+        /* CREATOR CREDIT */
+        .credit-banner {
+            text-align: center;
+            margin-top: 50px;
+            padding: 24px 20px;
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
         }
 
-        /* MOBILE */
-        @media (max-width: 700px) {
+        .credit-banner .quote {
+            color: #94a3b8;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
 
-            nav {
-                padding: 0 20px;
-            }
+        .credit-banner .credit {
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 600;
+        }
 
-            .container {
-                padding: 45px 15px;
-            }
+        .credit-banner .credit span {
+            color: #10b981;
+            font-weight: 800;
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
 
-            h1 {
-                font-size: 32px;
-            }
-
-            .subtitle {
-                font-size: 14px;
-                margin-bottom: 30px;
-            }
-
-            .topics {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 14px;
-            }
-
-            .topic {
-                padding: 25px 10px;
-            }
-
-            .topic-icon {
-                font-size: 27px;
-            }
-
-            .topic h2 {
-                font-size: 15px;
-            }
-
-            .topic p {
-                font-size: 12px;
-            }
+        @media (max-width: 768px) {
+            .topics-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 32px; }
         }
     </style>
 </head>
-
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- NAVBAR -->
     <nav>
-
         <a href="index.html" class="logo">
-            EGXM
+            <span class="logo-icon">🎓</span>
+            <span>EGXM</span>
         </a>
 
-        <a href="subjects.html" class="home">
-            Subjects
-        </a>
-
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html" style="color: #10b981;">Subjects</a>
+            <a href="about.html">About</a>
+        </div>
     </nav>
 
-
-    <!-- MAIN CONTENT -->
+    <!-- CONTENT -->
     <div class="container">
+        <a href="subjects.html" class="breadcrumb">← Back to Subjects</a>
+        <h1>C Programming Topics</h1>
+        <p class="subtitle">10 comprehensive topics covering 650 hand-crafted MCQs. Practice questions, review solutions, and track best scores.</p>
 
-        <h1>💻 C Programming</h1>
-
-        <p class="subtitle">
-            Choose a topic to start your practice.
-        </p>
-
-
-        <!-- TOPICS -->
-        <div class="topics">
-
-            <a href="quiz.html?topic=basics" class="topic">
-                <div class="topic-icon">📘</div>
-                <h2>Basics</h2>
-                <p>Learn the fundamentals of C.</p>
+        <!-- TOPICS GRID -->
+        <div class="topics-grid">
+            <!-- 1. Basics -->
+            <a href="quiz.html?topic=basics" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">📘</span>
+                        <span class="diff-tag diff-beginner">Beginner</span>
+                    </div>
+                    <h3 class="topic-title">Basics</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">100 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_basics">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
             </a>
 
-            <a href="quiz.html?topic=variables" class="topic">
-                <div class="topic-icon">🔢</div>
-                <h2>Variables & Data Types</h2>
-                <p>Practice variables and data types.</p>
+            <!-- 2. Variables -->
+            <a href="quiz.html?topic=variables" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">🔢</span>
+                        <span class="diff-tag diff-beginner">Beginner</span>
+                    </div>
+                    <h3 class="topic-title">Variables & Data Types</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">100 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_variables">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
             </a>
 
-            <a href="quiz.html?topic=operators" class="topic">
-                <div class="topic-icon">➕</div>
-                <h2>Operators</h2>
-                <p>Arithmetic, relational and logical operators.</p>
+            <!-- 3. Operators -->
+            <a href="quiz.html?topic=operators" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">➕</span>
+                        <span class="diff-tag diff-beginner">Beginner</span>
+                    </div>
+                    <h3 class="topic-title">Operators</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">100 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_operators">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
             </a>
 
-            <a href="quiz.html?topic=input-output" class="topic">
-                <div class="topic-icon">⌨️</div>
-                <h2>Input / Output</h2>
-                <p>Practice scanf and printf.</p>
+            <!-- 4. Input Output -->
+            <a href="quiz.html?topic=input-output" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">⌨️</span>
+                        <span class="diff-tag diff-beginner">Beginner</span>
+                    </div>
+                    <h3 class="topic-title">Input / Output</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_input-output">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
             </a>
 
-            <a href="quiz.html?topic=if-else" class="topic">
-                <div class="topic-icon">🔀</div>
-                <h2>If-Else</h2>
-                <p>Practice decision-making statements.</p>
+            <!-- 5. If-Else -->
+            <a href="quiz.html?topic=if-else" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">🔀</span>
+                        <span class="diff-tag diff-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="topic-title">If-Else & Switch</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_if-else">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
             </a>
 
-            <a href="quiz.html?topic=loops" class="topic">
-                <div class="topic-icon">🔄</div>
-                <h2>Loops</h2>
-                <p>Practice for, while and do-while.</p>
+            <!-- 6. Loops -->
+            <a href="quiz.html?topic=loops" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">🔄</span>
+                        <span class="diff-tag diff-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="topic-title">Loops</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_loops">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
             </a>
 
-            <a href="quiz.html?topic=functions" class="topic">
-                <div class="topic-icon">⚙️</div>
-                <h2>Functions</h2>
-                <p>Practice functions in C.</p>
+            <!-- 7. Functions -->
+            <a href="quiz.html?topic=functions" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">⚙️</span>
+                        <span class="diff-tag diff-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="topic-title">Functions & Recursion</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_functions">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
             </a>
 
-            <a href="quiz.html?topic=structures" class="topic">
-                <div class="topic-icon">🧩</div>
-                <h2>Structures</h2>
-                <p>Practice structures in C.</p>
+            <!-- 8. Structures -->
+            <a href="quiz.html?topic=structures" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">🧩</span>
+                        <span class="diff-tag diff-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="topic-title">Structures & Unions</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_structures">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
             </a>
 
+            <!-- 9. Arrays & Strings -->
+            <a href="quiz.html?topic=arrays-strings" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">📚</span>
+                        <span class="diff-tag diff-advanced">Advanced</span>
+                    </div>
+                    <h3 class="topic-title">Arrays & Strings</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_arrays-strings">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
+            </a>
+
+            <!-- 10. Pointers -->
+            <a href="quiz.html?topic=pointers" class="topic-card">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-icon">🎯</span>
+                        <span class="diff-tag diff-advanced">Advanced</span>
+                    </div>
+                    <h3 class="topic-title">Pointers & Memory</h3>
+                    <div class="topic-meta">
+                        <span class="meta-tag">50 Questions</span>
+                    </div>
+                </div>
+                <div class="topic-footer">
+                    <span class="score-badge" id="badge_pointers">⚪ Not Started</span>
+                    <span class="action-arrow">Start Quiz →</span>
+                </div>
+            </a>
         </div>
 
-
-        <a href="subjects.html" class="back">
-            ← Back to Subjects
-        </a>
-
+        <!-- CREATOR CREDIT -->
+        <div class="credit-banner">
+            <p class="quote">"THORA TO MEHNAT KRLE, BAKI TO EGXM KRDEGA" - EGXM</p>
+            <p class="credit">Created with ❤️ by <span>Shubham Kumar</span></p>
+        </div>
     </div>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const topics = [
+                "basics", "variables", "operators", "input-output", "if-else",
+                "loops", "functions", "structures", "arrays-strings", "pointers"
+            ];
+
+            topics.forEach(t => {
+                const el = document.getElementById("badge_" + t);
+                const score = localStorage.getItem("egxm_highscore_" + t);
+                if (score !== null) {
+                    const num = parseFloat(score);
+                    if (num >= 90) {
+                        el.innerText = `⭐ ${num}% Best`;
+                        el.className = "score-badge mastered";
+                    } else if (num >= 60) {
+                        el.innerText = `✓ ${num}% Cleared`;
+                        el.className = "score-badge passed";
+                    } else {
+                        el.innerText = `${num}% Best`;
+                        el.className = "score-badge";
+                    }
+                }
+            });
+        });
+    </script>
 </body>
 </html>

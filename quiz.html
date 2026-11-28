@@ -3,337 +3,734 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EGXM | C Programming Quiz</title>
+    <title>EGXM | Programming Quiz</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
 
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #020b18;
-            color: white;
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.08), transparent 40%),
+                        #06110d;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* TOP NAVIGATION */
+        nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            background: rgba(6, 17, 13, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
         }
 
         .back-btn {
-            position: absolute;
-            top: 25px;
-            left: 30px;
-            color: white;
+            color: #94a3b8;
             text-decoration: none;
-            background: #0d1a2b;
-            border: 1px solid #26384d;
-            padding: 10px 18px;
-            border-radius: 8px;
+            background: rgba(11, 26, 20, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: 0.2s;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .container {
-            max-width: 750px;
-            margin: 80px auto;
-            padding: 20px;
+        .back-btn:hover {
+            border-color: #10b981;
+            color: #10b981;
+            transform: translateX(-2px);
         }
 
         .logo {
-            color: #168cff;
-            font-size: 28px;
-            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #f8fafc;
         }
 
-        .subtitle {
-            color: #aebdce;
+        .logo-icon {
+            font-size: 24px;
+            filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.4));
         }
 
-        .progress {
-            color: #8fa4bb;
-            margin-top: 25px;
+        .logo span:last-child {
+            color: #10b981;
         }
 
-        .live-score {
-            color: #168cff;
-            margin-top: 8px;
-            font-weight: bold;
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-left: 20px;
         }
 
-        .feedback {
-            margin-top: 10px;
-            min-height: 24px;
-            color: #aebdce;
-            font-weight: bold;
+        .nav-links a:hover {
+            color: #10b981;
         }
 
-        .question-box, .result-box {
-            background: #0d1a2b;
-            border: 1px solid #26384d;
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 20px;
+        /* CONTAINER */
+        .container {
+            max-width: 820px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .topic-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            color: #34d399;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .live-score-pill {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* PROGRESS BAR */
+        .progress-wrap {
+            margin-bottom: 24px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(11, 26, 20, 0.8);
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #059669, #10b981, #34d399);
+            border-radius: 9999px;
+            transition: width 0.3s ease;
+        }
+
+        /* QUESTION CARD */
+        .question-card, .result-card {
+            background: rgba(11, 26, 20, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+            border-radius: 20px;
+            padding: 36px 32px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .q-tag {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #10b981;
+            margin-bottom: 12px;
+            display: block;
         }
 
         #question {
-            font-size: 22px;
+            font-size: 20px;
             line-height: 1.5;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 24px;
+        }
+
+        /* OPTIONS */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         .option {
-            display: block;
-            background: #142338;
-            border: 1px solid transparent;
-            padding: 15px;
-            margin: 12px 0;
-            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            background: rgba(6, 17, 13, 0.6);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            padding: 16px 18px;
+            border-radius: 12px;
             cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            color: #e2e8f0;
+            font-size: 15px;
+            font-weight: 500;
         }
 
         .option:hover {
-            border-color: #168cff;
+            border-color: #10b981;
+            background: rgba(11, 26, 20, 0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
         }
 
         .option input {
-            margin-right: 10px;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        button {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            background: #168cff;
-            color: white;
-            font-size: 16px;
+            margin-right: 14px;
+            accent-color: #10b981;
+            width: 18px;
+            height: 18px;
             cursor: pointer;
         }
 
+        .option.selected {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.15);
+            font-weight: 600;
+        }
+
+        .option.is-correct {
+            border-color: #10b981 !important;
+            background: rgba(16, 185, 129, 0.2) !important;
+            color: #6ee7b7 !important;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.3) !important;
+        }
+
+        .option.is-wrong {
+            border-color: #ef4444 !important;
+            background: rgba(239, 68, 68, 0.15) !important;
+            color: #fca5a5 !important;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.2) !important;
+        }
+
+        /* FEEDBACK ALERT */
+        .feedback {
+            margin-top: 18px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .feedback.correct {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+        }
+
+        .feedback.wrong {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+
+        /* BUTTONS ROW */
+        .buttons-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        button {
+            padding: 13px 26px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+
         button:disabled {
-            opacity: 0.45;
+            opacity: 0.4;
             cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
         }
 
-        .secondary {
-            background: #142338;
-            border: 1px solid #26384d;
+        button.secondary {
+            background: rgba(11, 26, 20, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #cbd5e1;
+            box-shadow: none;
         }
 
-        .result-box {
+        button.secondary:hover {
+            border-color: #10b981;
+            color: #10b981;
+            background: rgba(11, 26, 20, 1);
+        }
+
+        /* RESULT AREA */
+        .result-card {
             display: none;
             text-align: center;
+            padding: 45px 30px;
         }
 
-        .result-number {
-            font-size: 42px;
-            color: #168cff;
-            font-weight: bold;
+        .result-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: #f8fafc;
+            margin-bottom: 24px;
         }
 
-        .result-details {
-            line-height: 1.9;
-            color: #c1cedb;
+        .result-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 30px;
         }
 
-        @media (max-width: 600px) {
-            .back-btn {
-                position: static;
-                display: inline-block;
-                margin: 20px;
-            }
+        .r-stat-box {
+            background: rgba(6, 17, 13, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 18px;
+            border-radius: 12px;
+        }
 
-            .container {
-                margin: 20px auto;
-            }
+        .r-stat-box .num {
+            font-size: 26px;
+            font-weight: 800;
+            color: #10b981;
+            display: block;
+        }
 
-            .buttons {
-                flex-direction: column;
-            }
+        .r-stat-box .desc {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* REVIEW SECTION */
+        .review-box {
+            margin-top: 35px;
+            text-align: left;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 24px;
+        }
+
+        .review-toggle-btn {
+            width: 100%;
+            margin-bottom: 16px;
+            justify-content: center;
+        }
+
+        .review-list {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .review-item {
+            background: rgba(6, 17, 13, 0.7);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        .review-item.correct-item { border-left: 4px solid #10b981; }
+        .review-item.wrong-item { border-left: 4px solid #ef4444; }
+
+        .review-q { font-weight: 700; margin-bottom: 8px; color: #f8fafc; font-size: 15px; }
+        .review-ans { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+        .review-ans .ans-correct { color: #34d399; font-weight: 700; }
+        .review-ans .ans-wrong { color: #f87171; font-weight: 700; }
+
+        /* CREATOR CREDIT */
+        .credit-banner {
+            text-align: center;
+            margin-top: 50px;
+            padding: 24px 20px;
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .credit-banner .quote {
+            color: #94a3b8;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .credit-banner .credit {
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .credit-banner .credit span {
+            color: #10b981;
+            font-weight: 800;
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
+
+        @media (max-width: 650px) {
+            .result-stats-grid { grid-template-columns: 1fr; }
+            .buttons-row { flex-direction: column-reverse; }
+            .buttons-row button { width: 100%; justify-content: center; }
         }
     </style>
 </head>
-
 <body>
 
-    <a href="c-topics.html" class="back-btn">← Back</a>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-left">
+            <a href="c-topics.html" class="back-btn" id="topBackBtn">← Back to Topics</a>
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>EGXM</span>
+            </a>
+        </div>
 
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Subjects</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
     <div class="container">
 
-        <div class="logo">EGXM</div>
-        <p class="subtitle">C Programming Quiz — 100 Questions</p>
-
+        <!-- QUIZ AREA -->
         <div id="quizArea">
+            <div class="quiz-header">
+                <div class="topic-badge-pill" id="quizTopicBadge">
+                    <span>Topic Quiz</span>
+                </div>
+                <div class="live-score-pill">
+                    <span>Score:</span>
+                    <span id="liveScore">0</span>
+                </div>
+            </div>
 
-            <div class="progress" id="progress"></div>
-            <div class="live-score" id="liveScore">Score: 0</div>
-            <div class="feedback" id="feedback"></div>
+            <!-- PROGRESS BAR -->
+            <div class="progress-wrap">
+                <div class="progress-info">
+                    <span id="progress">Question 1 of 50</span>
+                    <span id="progressPct">2%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" id="progressBar" style="width: 2%;"></div>
+                </div>
+            </div>
 
-            <div class="question-box">
+            <!-- QUESTION CARD -->
+            <div class="question-card">
+                <span class="q-tag" id="qNumberTag">QUESTION 1</span>
+                <h2 id="question">Loading question...</h2>
 
-                <h2 id="question"></h2>
-
-                <label class="option">
-                    <input type="radio" name="answer" value="0">
-                    <span id="option0"></span>
-                </label>
-
-                <label class="option">
-                    <input type="radio" name="answer" value="1">
-                    <span id="option1"></span>
-                </label>
-
-                <label class="option">
-                    <input type="radio" name="answer" value="2">
-                    <span id="option2"></span>
-                </label>
-
-                <label class="option">
-                    <input type="radio" name="answer" value="3">
-                    <span id="option3"></span>
-                </label>
-
-                <div class="buttons">
-                    <button class="secondary" id="previousBtn" onclick="previousQuestion()">
-                        ← Previous
-                    </button>
-
-                    <button id="nextBtn" onclick="nextQuestion()">
-                        Next →
-                    </button>
+                <div class="options-list" id="optionsContainer">
+                    <!-- Injected dynamically -->
                 </div>
 
+                <div class="feedback" id="feedback"></div>
+
+                <div class="buttons-row">
+                    <button class="secondary" id="previousBtn" onclick="previousQuestion()">← Previous</button>
+                    <button id="nextBtn" onclick="nextQuestion()">Next →</button>
+                </div>
             </div>
         </div>
 
-        <div class="result-box" id="resultArea">
+        <!-- RESULT AREA -->
+        <div class="result-card" id="resultArea">
+            <h2 class="result-title">Quiz Completed 🎉</h2>
 
-            <h2>Quiz Completed 🎉</h2>
-
-            <div class="result-number" id="score"></div>
-
-            <div class="result-details">
-                <p id="correct"></p>
-                <p id="wrong"></p>
-                <p id="percentage"></p>
+            <div class="result-stats-grid">
+                <div class="r-stat-box">
+                    <span class="num" id="resAccuracy">0%</span>
+                    <span class="desc">Accuracy</span>
+                </div>
+                <div class="r-stat-box">
+                    <span class="num" id="resCorrect" style="color: #34d399;">0</span>
+                    <span class="desc">Correct Answers</span>
+                </div>
+                <div class="r-stat-box">
+                    <span class="num" id="resWrong" style="color: #f87171;">0</span>
+                    <span class="desc">Mistakes</span>
+                </div>
             </div>
 
-            <button onclick="restartQuiz()">Try Again</button>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button onclick="restartQuiz()">Try Again</button>
+                <a href="c-topics.html" id="otherTopicsLink" style="text-decoration:none;">
+                    <button class="secondary">Other Topics →</button>
+                </a>
+            </div>
 
+            <div class="review-box">
+                <button class="secondary review-toggle-btn" id="toggleReviewBtn" onclick="toggleReview()">🔍 Show Full Answer Review</button>
+                <div class="review-list" id="reviewList"></div>
+            </div>
+        </div>
+
+        <!-- CREATOR CREDIT -->
+        <div class="credit-banner">
+            <p class="quote">"THORA TO MEHNAT KRLE, BAKI TO EGXM KRDEGA" - EGXM</p>
+            <p class="credit">Created with ❤️ by <span>Shubham Kumar</span></p>
         </div>
 
     </div>
 
+    <!-- C Question Banks -->
+    <script src="data/basics.js"></script>
+    <script src="data/variables.js"></script>
+    <script src="data/operators.js"></script>
+    <script src="data/input-output.js"></script>
+    <script src="data/if-else.js"></script>
+    <script src="data/loops.js"></script>
+    <script src="data/functions.js"></script>
+    <script src="data/structures.js"></script>
+    <script src="data/arrays-strings.js"></script>
+    <script src="data/pointers.js"></script>
+
+    <!-- Python Question Banks -->
+    <script src="data/py-basics.js"></script>
+    <script src="data/py-operators.js"></script>
+    <script src="data/py-control-flow.js"></script>
+    <script src="data/py-strings.js"></script>
+    <script src="data/py-lists-tuples.js"></script>
+    <script src="data/py-dicts-sets.js"></script>
+
     <script>
-        const questions = [{"question": "Which header file is commonly used for printf() and scanf()?", "options": ["stdio.h", "math.h", "string.h", "stdlib.h"], "answer": 0}, {"question": "Which symbol ends a C statement?", "options": [".", ";", ":", ","], "answer": 1}, {"question": "Which function is used to display output?", "options": ["scanf()", "printf()", "input()", "display()"], "answer": 1}, {"question": "Which function is used to take formatted input?", "options": ["printf()", "scanf()", "input()", "read()"], "answer": 1}, {"question": "Which operator gives the remainder of integer division?", "options": ["/", "%", "*", "+"], "answer": 1}, {"question": "Which operator is used for addition?", "options": ["+", "-", "*", "/"], "answer": 0}, {"question": "Which operator is used for subtraction?", "options": ["+", "-", "%", "/"], "answer": 1}, {"question": "Which operator is used for multiplication?", "options": ["/", "*", "%", "-"], "answer": 1}, {"question": "Which operator is used for division?", "options": ["/", "*", "+", "%"], "answer": 0}, {"question": "Which operator checks equality?", "options": ["=", "==", "!=", "<="], "answer": 1}, {"question": "Which operator assigns a value to a variable?", "options": ["==", "=", "!=", "<"], "answer": 1}, {"question": "Which operator means 'not equal to'?", "options": ["=", "==", "!=", "!"], "answer": 2}, {"question": "Which operator means greater than?", "options": ["<", ">", ">=", "="], "answer": 1}, {"question": "Which operator means less than?", "options": [">", "<", "<=", "!="], "answer": 1}, {"question": "Which operator means greater than or equal to?", "options": [">", ">=", "<", "=="], "answer": 1}, {"question": "Which operator means less than or equal to?", "options": ["<", "<=", "==", ">="], "answer": 1}, {"question": "Which logical operator means AND?", "options": ["||", "&&", "!", "&"], "answer": 1}, {"question": "Which logical operator means OR?", "options": ["&&", "||", "!", "|"], "answer": 1}, {"question": "Which logical operator means NOT?", "options": ["!", "&&", "||", "!="], "answer": 0}, {"question": "Which keyword is used to declare an integer variable?", "options": ["float", "int", "char", "double"], "answer": 1}, {"question": "Which data type is used for a single character?", "options": ["int", "char", "float", "double"], "answer": 1}, {"question": "Which data type is used for decimal values in the examples?", "options": ["float", "char", "int", "void"], "answer": 0}, {"question": "Which function contains the main execution of a basic C program?", "options": ["start()", "main()", "run()", "execute()"], "answer": 1}, {"question": "What is the usual return type of main in the examples?", "options": ["char", "float", "int", "double"], "answer": 2}, {"question": "Which statement is used for decision making?", "options": ["if", "printf", "scanf", "include"], "answer": 0}, {"question": "Which statement provides an alternative when an if condition is false?", "options": ["else", "case", "break", "return"], "answer": 0}, {"question": "Which construct checks another condition after an if?", "options": ["else if", "switch", "for", "while"], "answer": 0}, {"question": "Which statement is useful for multiple fixed choices?", "options": ["switch", "for", "while", "struct"], "answer": 0}, {"question": "Which keyword marks a choice inside switch?", "options": ["option", "case", "choice", "select"], "answer": 1}, {"question": "Which keyword exits a switch case or loop?", "options": ["stop", "break", "exitloop", "end"], "answer": 1}, {"question": "Which keyword prevents fall-through to the next switch case?", "options": ["continue", "break", "return", "skip"], "answer": 1}, {"question": "Which operator is called the conditional/ternary operator?", "options": ["?:", "&&", "||", "=="], "answer": 0}, {"question": "How many operands does the ternary operator use?", "options": ["1", "2", "3", "4"], "answer": 2}, {"question": "In a ternary expression, what comes after the ? operator?", "options": ["condition", "true expression", "false expression", "case"], "answer": 1}, {"question": "In a ternary expression, what comes after : ?", "options": ["condition", "true expression", "false expression", "loop"], "answer": 2}, {"question": "Which loop is commonly used when the number of iterations is known?", "options": ["for", "if", "switch", "struct"], "answer": 0}, {"question": "Which loop repeats while a condition remains true?", "options": ["while", "switch", "if", "struct"], "answer": 0}, {"question": "Which loop checks its condition before each iteration?", "options": ["while", "do-while", "both for and while", "switch"], "answer": 2}, {"question": "Which loop is especially suitable for repeating input until a condition becomes true?", "options": ["while", "struct", "switch", "typedef"], "answer": 0}, {"question": "Which keyword immediately stops a loop?", "options": ["break", "continue", "case", "return"], "answer": 0}, {"question": "Which keyword skips the remaining statements of the current loop iteration?", "options": ["break", "continue", "case", "default"], "answer": 1}, {"question": "What is the purpose of a counter variable in a loop?", "options": ["Store a fixed message", "Track iterations", "Declare a structure", "Print automatically"], "answer": 1}, {"question": "Which operator is often used to test whether a number is even?", "options": ["%", "/", "*", "^"], "answer": 0}, {"question": "What is the remainder when an even number is divided by 2?", "options": ["0", "1", "2", "-1"], "answer": 0}, {"question": "What is the remainder when an odd number is divided by 2?", "options": ["0", "1", "2", "3"], "answer": 1}, {"question": "Which condition identifies an even number?", "options": ["n%2==0", "n/2==0", "n*2==0", "n+2==0"], "answer": 0}, {"question": "Which condition identifies an odd number?", "options": ["n%2==0", "n%2!=0", "n/2!=0", "n+2!=0"], "answer": 1}, {"question": "Which concept is used in a prime-number program to test divisibility?", "options": ["loop and remainder", "only printf", "only struct", "only scanf"], "answer": 0}, {"question": "A prime number has how many positive factors?", "options": ["1", "2", "3", "More than 3"], "answer": 1}, {"question": "Which number is not prime?", "options": ["2", "3", "4", "5"], "answer": 2}, {"question": "Which number is the first positive prime number?", "options": ["1", "2", "3", "4"], "answer": 1}, {"question": "What does a loop that starts from 1 and runs to 10 commonly produce?", "options": ["Values 1 to 10", "Only 10", "Only 1", "Values 0 to 9"], "answer": 0}, {"question": "Which statement can terminate a loop before its condition becomes false?", "options": ["break", "printf", "scanf", "struct"], "answer": 0}, {"question": "Which function can be written by the programmer for a specific task?", "options": ["user-defined function", "header file", "operator", "keyword"], "answer": 0}, {"question": "What is a function used for?", "options": ["Organizing reusable code", "Only declaring variables", "Only printing", "Only looping"], "answer": 0}, {"question": "Which keyword is used when a function sends a value back to its caller?", "options": ["return", "send", "back", "yield"], "answer": 0}, {"question": "In a simple swap function, what temporary variable is commonly used for?", "options": ["Holding a value during exchange", "Printing output", "Looping", "Declaring a struct"], "answer": 0}, {"question": "If temp=a; a=b; b=temp; what operation is performed?", "options": ["Swap", "Addition", "Multiplication", "Sorting only"], "answer": 0}, {"question": "Which keyword introduces a structure definition?", "options": ["struct", "class", "record", "object"], "answer": 0}, {"question": "A structure can group variables of:", "options": ["Only one type", "Different data types", "Only integers", "Only characters"], "answer": 1}, {"question": "Which operator accesses a member of a structure variable?", "options": [".", "->", "+", "%"], "answer": 0}, {"question": "If st is a structure variable and age is a member, which is correct?", "options": ["st.age", "st->age", "st:age", "st/age"], "answer": 0}, {"question": "Why are structures useful?", "options": ["They group related data", "They replace loops", "They replace printf", "They only store one value"], "answer": 0}, {"question": "A student structure might contain which combination?", "options": ["roll, name, marks", "only one integer", "only a loop", "only an operator"], "answer": 0}, {"question": "A book structure in the examples can contain:", "options": ["title, author, price", "only price", "only title", "only an operator"], "answer": 0}, {"question": "A salary record can be stored in a structure containing:", "options": ["employee details and salary", "only a loop", "only a condition", "only a header file"], "answer": 0}, {"question": "What is a variable?", "options": ["A named storage location", "A loop", "A header file", "A function call"], "answer": 0}, {"question": "What is a constant?", "options": ["A value that does not change during the intended use", "A loop counter only", "A function", "A structure"], "answer": 0}, {"question": "Which is a valid integer declaration?", "options": ["int a;", "integer a;", "num a;", "a int;"], "answer": 0}, {"question": "Which is a valid float declaration?", "options": ["float x;", "decimal x;", "x float;", "real x;"], "answer": 0}, {"question": "Which is a valid character declaration?", "options": ["char ch;", "character ch;", "ch char;", "letter ch;"], "answer": 0}, {"question": "What does scanf usually need for an integer variable a?", "options": ["&a", "a&", "*a", "%a"], "answer": 0}, {"question": "Which format specifier is commonly used for int in scanf/printf?", "options": ["%d", "%f", "%c", "%s"], "answer": 0}, {"question": "Which format specifier is commonly used for float?", "options": ["%d", "%f", "%c", "%i"], "answer": 1}, {"question": "Which format specifier is commonly used for char?", "options": ["%c", "%d", "%f", "%s"], "answer": 0}, {"question": "Which symbol begins a preprocessor include directive?", "options": ["#", "@", "$", "&"], "answer": 0}, {"question": "Which directive is commonly used to include stdio.h?", "options": ["#include <stdio.h>", "#use stdio.h", "#import stdio.h", "#header stdio.h"], "answer": 0}, {"question": "Why is indentation useful in C code?", "options": ["Improves readability", "Changes all operators", "Creates variables", "Compiles automatically"], "answer": 0}, {"question": "What does an if statement evaluate?", "options": ["A condition", "A structure name", "A header file", "A function name only"], "answer": 0}, {"question": "If an if condition is false and an else exists, which block runs?", "options": ["else block", "if block", "case block", "for block"], "answer": 0}, {"question": "In switch, what is default used for?", "options": ["No matching case", "First case only", "Looping", "Declaring variables"], "answer": 0}, {"question": "Can a switch have multiple case labels?", "options": ["Yes", "No", "Only two", "Only one"], "answer": 0}, {"question": "What happens if break is omitted in a switch case?", "options": ["Execution may continue into following cases", "Program always ends", "Nothing compiles", "It becomes an if"], "answer": 0}, {"question": "Which loop uses initialization, condition and update in one statement?", "options": ["for", "while", "switch", "if"], "answer": 0}, {"question": "What is the purpose of i++ in a loop?", "options": ["Increase i by 1", "Decrease i by 1", "Set i to 0", "Multiply i by 1"], "answer": 0}, {"question": "What is the purpose of i--?", "options": ["Increase i", "Decrease i by 1", "Set i to 1", "Multiply i by 2"], "answer": 1}, {"question": "If i starts at 1 and i++ runs once, what is i?", "options": ["0", "1", "2", "3"], "answer": 2}, {"question": "What does sum = sum + i do?", "options": ["Adds i to the current sum", "Subtracts i", "Resets sum", "Creates a loop"], "answer": 0}, {"question": "What initial value is commonly used for a sum accumulator?", "options": ["0", "1", "-1", "100"], "answer": 0}, {"question": "What initial value is commonly used for a product accumulator such as factorial?", "options": ["0", "1", "-1", "100"], "answer": 1}, {"question": "What is factorial of 1?", "options": ["0", "1", "2", "Undefined"], "answer": 1}, {"question": "What is 5!?", "options": ["10", "20", "120", "25"], "answer": 2}, {"question": "Which loop can be used to calculate a factorial?", "options": ["for", "if only", "switch only", "struct only"], "answer": 0}, {"question": "What is the purpose of an accumulator variable?", "options": ["Build a result step by step", "Declare a header", "End a program", "Define a structure"], "answer": 0}, {"question": "What does a nested loop mean?", "options": ["A loop inside another loop", "A loop without condition", "A loop inside an if only", "A switch inside a struct"], "answer": 0}, {"question": "A multiplication table program commonly uses:", "options": ["A loop", "Only a struct", "Only switch", "Only scanf"], "answer": 0}, {"question": "To print 2 x 1 through 2 x 10, which construct is suitable?", "options": ["for loop", "struct", "switch only", "if only"], "answer": 0}, {"question": "What is the purpose of comparing two values in a salary program?", "options": ["To find a larger/smaller value", "To include a header", "To declare a function", "To stop compilation"], "answer": 0}, {"question": "Which relational expression checks if a is greater than b?", "options": ["a>b", "a<b", "a==b", "a=b"], "answer": 0}, {"question": "Which relational operator checks whether two values are equal?", "options": ["=", "==", "!=", "<"], "answer": 1}];
-
-        // Get selected topic from c-topics.html
-        const urlParams = new URLSearchParams(window.location.search);
-        const selectedTopic = urlParams.get("topic");
-
-        // Existing 100 questions are filtered by topic.
-        // Arrays, Strings and Pointers are intentionally not included.
-        const topicRanges = {
-            basics: [[0, 3], [22, 23], [66, 67], [75, 76]],
-            variables: [[19, 21], [66, 70], [71, 74]],
-            operators: [[4, 18], [31, 34], [42, 46], [98, 99]],
-            "input-output": [[0, 3], [71, 76]],
-            "if-else": [[24, 34], [77, 82], [97, 99]],
-            loops: [[35, 53], [83, 96]],
-            functions: [[53, 57]],
-            structures: [[58, 65]]
-        };
+        const legacyQuestions = [{"question": "Which header file is commonly used for printf() and scanf()?", "options": ["stdio.h", "math.h", "string.h", "stdlib.h"], "answer": 0}, {"question": "Which symbol ends a C statement?", "options": [".", ";", ":", ","], "answer": 1}, {"question": "Which function is used to display output?", "options": ["scanf()", "printf()", "input()", "display()"], "answer": 1}];
 
         const topicNames = {
-            basics: "Basics",
-            variables: "Variables & Data Types",
-            operators: "Operators",
-            "input-output": "Input / Output",
-            "if-else": "If-Else",
-            loops: "Loops",
-            functions: "Functions",
-            structures: "Structures"
+            basics: "C Basics",
+            variables: "C Variables & Data Types",
+            operators: "C Operators",
+            "input-output": "C Input / Output",
+            "if-else": "C If-Else & Switch",
+            loops: "C Loops",
+            functions: "C Functions & Recursion",
+            structures: "C Structures & Unions",
+            "arrays-strings": "C Arrays & Strings",
+            pointers: "C Pointers & Memory",
+            "py-basics": "Python Basics & Variables",
+            "py-operators": "Python Operators",
+            "py-control-flow": "Python If-Else & Loops",
+            "py-strings": "Python Strings",
+            "py-lists-tuples": "Python Lists & Tuples",
+            "py-dicts-sets": "Python Dictionaries & Sets"
         };
 
-        function getTopicQuestions(topic) {
-            if (!topic || !topicRanges[topic]) return questions;
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedTopic = urlParams.get("topic") || "basics";
 
-            const selected = [];
-            topicRanges[topic].forEach(([start, end]) => {
-                for (let i = start; i <= end; i++) {
-                    if (!selected.includes(questions[i])) {
-                        selected.push(questions[i]);
-                    }
-                }
-            });
-            return selected;
-        }
+        // Connect 16 question banks
+        const topicQuestionSets = {
+            basics: (typeof basicsQuestions !== "undefined" && Array.isArray(basicsQuestions)) ? basicsQuestions : null,
+            variables: (typeof variablesQuestions !== "undefined" && Array.isArray(variablesQuestions)) ? variablesQuestions : null,
+            operators: (typeof operatorsQuestions !== "undefined" && Array.isArray(operatorsQuestions)) ? operatorsQuestions : null,
+            "input-output": (typeof inputOutputQuestions !== "undefined" && Array.isArray(inputOutputQuestions)) ? inputOutputQuestions : null,
+            "if-else": (typeof ifElseQuestions !== "undefined" && Array.isArray(ifElseQuestions)) ? ifElseQuestions : null,
+            loops: (typeof loopsQuestions !== "undefined" && Array.isArray(loopsQuestions)) ? loopsQuestions : null,
+            functions: (typeof functionsQuestions !== "undefined" && Array.isArray(functionsQuestions)) ? functionsQuestions : null,
+            structures: (typeof structuresQuestions !== "undefined" && Array.isArray(structuresQuestions)) ? structuresQuestions : null,
+            "arrays-strings": (typeof arraysStringsQuestions !== "undefined" && Array.isArray(arraysStringsQuestions)) ? arraysStringsQuestions : null,
+            pointers: (typeof pointersQuestions !== "undefined" && Array.isArray(pointersQuestions)) ? pointersQuestions : null,
+            "py-basics": (typeof pyBasicsQuestions !== "undefined" && Array.isArray(pyBasicsQuestions)) ? pyBasicsQuestions : null,
+            "py-operators": (typeof pyOperatorsQuestions !== "undefined" && Array.isArray(pyOperatorsQuestions)) ? pyOperatorsQuestions : null,
+            "py-control-flow": (typeof pyControlFlowQuestions !== "undefined" && Array.isArray(pyControlFlowQuestions)) ? pyControlFlowQuestions : null,
+            "py-strings": (typeof pyStringsQuestions !== "undefined" && Array.isArray(pyStringsQuestions)) ? pyStringsQuestions : null,
+            "py-lists-tuples": (typeof pyListsTuplesQuestions !== "undefined" && Array.isArray(pyListsTuplesQuestions)) ? pyListsTuplesQuestions : null,
+            "py-dicts-sets": (typeof pyDictsSetsQuestions !== "undefined" && Array.isArray(pyDictsSetsQuestions)) ? pyDictsSetsQuestions : null
+        };
 
-        const quizQuestions = getTopicQuestions(selectedTopic);
+        const activeQuestionSet = topicQuestionSets[selectedTopic];
+        const quizQuestions = (activeQuestionSet && activeQuestionSet.length > 0)
+            ? activeQuestionSet
+            : legacyQuestions;
+
+        const isPythonTopic = selectedTopic.startsWith("py-");
+        const backTarget = isPythonTopic ? "python-topics.html" : "c-topics.html";
+        document.getElementById("topBackBtn").href = backTarget;
+        document.getElementById("otherTopicsLink").href = backTarget;
+
+        const currentTopicName = topicNames[selectedTopic] || (isPythonTopic ? "Python Programming" : "C Programming");
+        document.getElementById("quizTopicBadge").innerText = `${currentTopicName} • ${quizQuestions.length} Questions`;
+        document.title = `EGXM | ${currentTopicName} Quiz`;
+
+        const highscoreKey = "egxm_highscore_" + selectedTopic;
 
         let currentQuestion = 0;
         let answers = new Array(quizQuestions.length).fill(null);
 
-        // Show selected topic in the page title
-        const topicTitle = document.querySelector("h1");
-        if (topicTitle && selectedTopic && topicNames[selectedTopic]) {
-            topicTitle.innerText = "💻 " + topicNames[selectedTopic];
+        function renderOptions() {
+            const container = document.getElementById("optionsContainer");
+            container.innerHTML = "";
+            const q = quizQuestions[currentQuestion];
+            const hasAnswered = answers[currentQuestion] !== null;
+
+            q.options.forEach((optText, idx) => {
+                const label = document.createElement("label");
+                label.className = "option";
+
+                const isSelected = answers[currentQuestion] === idx;
+                if (isSelected) label.classList.add("selected");
+
+                if (hasAnswered) {
+                    if (idx === q.answer) {
+                        label.classList.add("is-correct");
+                    } else if (isSelected && idx !== q.answer) {
+                        label.classList.add("is-wrong");
+                    }
+                }
+
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = "answer";
+                radio.value = idx;
+                radio.checked = isSelected;
+
+                radio.addEventListener("change", () => {
+                    selectAnswer(idx);
+                });
+
+                label.appendChild(radio);
+
+                const span = document.createElement("span");
+                span.innerText = String.fromCharCode(65 + idx) + ") " + optText;
+                label.appendChild(span);
+
+                container.appendChild(label);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            answers[currentQuestion] = selectedIndex;
+            updateLiveScore();
+            renderOptions();
+            showFeedback();
+        }
+
+        function showFeedback() {
+            const feedback = document.getElementById("feedback");
+            const q = quizQuestions[currentQuestion];
+            const userAns = answers[currentQuestion];
+
+            if (userAns === null) {
+                feedback.className = "feedback";
+                feedback.style.display = "none";
+                feedback.innerText = "";
+                return;
+            }
+
+            if (userAns === q.answer) {
+                feedback.className = "feedback correct";
+                feedback.innerHTML = "<span>✓ Correct answer!</span>";
+            } else {
+                feedback.className = "feedback wrong";
+                feedback.innerHTML = "<span>✗ Wrong. Correct answer: " + String.fromCharCode(65 + q.answer) + ") " + q.options[q.answer] + "</span>";
+            }
         }
 
         function loadQuestion() {
             const q = quizQuestions[currentQuestion];
+            document.getElementById("progress").innerText = `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
+            document.getElementById("qNumberTag").innerText = `QUESTION ${currentQuestion + 1} OF ${quizQuestions.length}`;
 
-            document.getElementById("progress").innerText =
-                "Question " + (currentQuestion + 1) + " of " + quizQuestions.length;
+            const pct = Math.round(((currentQuestion + 1) / quizQuestions.length) * 100);
+            document.getElementById("progressPct").innerText = `${pct}%`;
+            document.getElementById("progressBar").style.width = pct + "%";
 
             document.getElementById("question").innerText = q.question;
 
-            for (let i = 0; i < 4; i++) {
-                document.getElementById("option" + i).innerText =
-                    String.fromCharCode(65 + i) + ") " + q.options[i];
-            }
-
-            document.querySelectorAll('input[name="answer"]').forEach(input => {
-                input.checked = Number(input.value) === answers[currentQuestion];
-            });
+            renderOptions();
+            showFeedback();
 
             document.getElementById("previousBtn").disabled = currentQuestion === 0;
-            document.getElementById("nextBtn").innerText =
-                currentQuestion === quizQuestions.length - 1
-                    ? "Submit Quiz ✓"
-                    : "Next →";
-        }
-
-        function saveAnswer() {
-            const selected = document.querySelector('input[name="answer"]:checked');
-
-            if (selected) {
-                answers[currentQuestion] = Number(selected.value);
-                return true;
-            }
-
-            return false;
+            document.getElementById("nextBtn").innerText = (currentQuestion === quizQuestions.length - 1)
+                ? "Submit Quiz ✓"
+                : "Next →";
         }
 
         function nextQuestion() {
-            if (!saveAnswer()) {
-                alert("Please select an answer.");
+            if (answers[currentQuestion] === null) {
+                alert("Please select an answer to proceed.");
                 return;
             }
-
-            const selectedAnswer = answers[currentQuestion];
-            const correctAnswer = quizQuestions[currentQuestion].answer;
-            const feedback = document.getElementById("feedback");
-
-            if (selectedAnswer === correctAnswer) {
-                feedback.innerText = "✓ Correct answer!";
-            } else {
-                feedback.innerText =
-                    "✗ Wrong. Correct answer: " +
-                    String.fromCharCode(65 + correctAnswer) + ") " +
-                    quizQuestions[currentQuestion].options[correctAnswer];
-            }
-
-            updateLiveScore();
 
             if (currentQuestion < quizQuestions.length - 1) {
                 currentQuestion++;
@@ -343,54 +740,96 @@
             }
         }
 
-        function updateLiveScore() {
-            let correct = 0;
-
-            answers.forEach((answer, index) => {
-                if (answer !== null && answer === quizQuestions[index].answer) {
-                    correct++;
-                }
-            });
-
-            document.getElementById("liveScore").innerText = "Score: " + correct;
-        }
-
         function previousQuestion() {
-            saveAnswer();
-
             if (currentQuestion > 0) {
                 currentQuestion--;
-                document.getElementById("feedback").innerText = "";
                 loadQuestion();
             }
         }
 
+        function updateLiveScore() {
+            let correct = 0;
+            answers.forEach((ans, idx) => {
+                if (ans !== null && ans === quizQuestions[idx].answer) {
+                    correct++;
+                }
+            });
+            document.getElementById("liveScore").innerText = correct;
+        }
+
         function showResult() {
             let correct = 0;
-
-            answers.forEach((answer, index) => {
-                if (answer === quizQuestions[index].answer) {
+            answers.forEach((ans, idx) => {
+                if (ans !== null && ans === quizQuestions[idx].answer) {
                     correct++;
                 }
             });
 
-            const wrong = quizQuestions.length - correct;
-            const percentage = ((correct / quizQuestions.length) * 100).toFixed(1);
+            const total = quizQuestions.length;
+            const wrong = total - correct;
+            const percentage = ((correct / total) * 100).toFixed(1);
 
             document.getElementById("quizArea").style.display = "none";
             document.getElementById("resultArea").style.display = "block";
 
-            document.getElementById("score").innerText =
-                correct + " / " + quizQuestions.length;
+            document.getElementById("resAccuracy").innerText = `${percentage}%`;
+            document.getElementById("resCorrect").innerText = correct;
+            document.getElementById("resWrong").innerText = wrong;
 
-            document.getElementById("correct").innerText =
-                "Correct Answers: " + correct;
+            // Save High Score
+            const prev = parseFloat(localStorage.getItem(highscoreKey) || "0");
+            if (parseFloat(percentage) > prev) {
+                localStorage.setItem(highscoreKey, Math.round(parseFloat(percentage)).toString());
+            }
 
-            document.getElementById("wrong").innerText =
-                "Wrong / Unanswered: " + wrong;
+            buildReviewList();
+        }
 
-            document.getElementById("percentage").innerText =
-                "Percentage: " + percentage + "%";
+        function buildReviewList() {
+            const list = document.getElementById("reviewList");
+            list.innerHTML = "";
+
+            quizQuestions.forEach((q, idx) => {
+                const userAns = answers[idx];
+                const isCorrect = userAns === q.answer;
+
+                const item = document.createElement("div");
+                item.className = "review-item " + (isCorrect ? "correct-item" : "wrong-item");
+
+                const qTitle = document.createElement("div");
+                qTitle.className = "review-q";
+                qTitle.innerText = `${idx + 1}. ${q.question}`;
+                item.appendChild(qTitle);
+
+                const yourAnsRow = document.createElement("div");
+                yourAnsRow.className = "review-ans";
+                const userAnsText = (userAns !== null)
+                    ? `${String.fromCharCode(65 + userAns)}) ${q.options[userAns]}`
+                    : "Not answered";
+                yourAnsRow.innerHTML = `Your Answer: <span class="${isCorrect ? 'ans-correct' : 'ans-wrong'}">${userAnsText}</span>`;
+                item.appendChild(yourAnsRow);
+
+                if (!isCorrect) {
+                    const correctAnsRow = document.createElement("div");
+                    correctAnsRow.className = "review-ans";
+                    correctAnsRow.innerHTML = `Correct Answer: <span class="ans-correct">${String.fromCharCode(65 + q.answer)}) ${q.options[q.answer]}</span>`;
+                    item.appendChild(correctAnsRow);
+                }
+
+                list.appendChild(item);
+            });
+        }
+
+        function toggleReview() {
+            const list = document.getElementById("reviewList");
+            const btn = document.getElementById("toggleReviewBtn");
+            if (list.style.display === "flex") {
+                list.style.display = "none";
+                btn.innerText = "🔍 Show Full Answer Review";
+            } else {
+                list.style.display = "flex";
+                btn.innerText = "Hide Answer Review ▲";
+            }
         }
 
         function restartQuiz() {
@@ -399,14 +838,15 @@
 
             document.getElementById("quizArea").style.display = "block";
             document.getElementById("resultArea").style.display = "none";
-            document.getElementById("feedback").innerText = "";
-            document.getElementById("liveScore").innerText = "Score: 0";
+            document.getElementById("liveScore").innerText = "0";
+            document.getElementById("reviewList").style.display = "none";
+            document.getElementById("toggleReviewBtn").innerText = "🔍 Show Full Answer Review";
 
             loadQuestion();
         }
 
+        // Start Quiz
         loadQuestion();
     </script>
-
 </body>
 </html>
