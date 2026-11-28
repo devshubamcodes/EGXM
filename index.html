@@ -3,354 +3,902 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-   <title>EGXM - C Programming Practice & Quiz</title>
-   <meta name="description"
-      content="EGXM - Practice C Programming with topic-wise questions, quizzes and instant results.">
+    <title>EGXM - C & Python Programming Practice & Quizzes</title>
+    <meta name="description" content="EGXM - Master C and Python programming with topic-wise multiple choice questions, live interactive practice, and instant explanations.">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
         body {
-            background: #020b18;
-            color: white;
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.08), transparent 40%),
+                        #06110d;
+            color: #f8fafc;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         /* NAVBAR */
         nav {
-            height: 70px;
+            height: 75px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 7%;
-            background: rgba(2, 11, 24, 0.95);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(6, 17, 13, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 25px;
-            font-weight: bold;
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #f8fafc;
+            letter-spacing: -0.5px;
         }
 
         .logo-icon {
-            font-size: 30px;
-        }
-
-        .logo span {
-            color: #ffffff;
+            font-size: 28px;
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.4));
         }
 
         .logo span:last-child {
-            color: #168cff;
+            color: #10b981;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 35px;
+            gap: 28px;
         }
 
         .nav-links a {
-            color: #d6deea;
+            color: #94a3b8;
             text-decoration: none;
             font-size: 15px;
-            transition: 0.3s;
+            font-weight: 600;
+            transition: 0.2s;
         }
 
         .nav-links a:hover {
-            color: #168cff;
+            color: #10b981;
         }
 
         .start-btn {
-            background: linear-gradient(135deg, #168cff, #0066ff);
-            border: none;
+            background: linear-gradient(135deg, #059669, #10b981);
             color: white;
-            padding: 13px 25px;
+            text-decoration: none;
+            padding: 10px 22px;
             border-radius: 10px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+            transition: all 0.25s;
         }
 
         .start-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0,140,255,0.35);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.55);
+            background: linear-gradient(135deg, #10b981, #34d399);
         }
 
-        /* HERO */
+        /* HERO SECTION */
         .hero {
-            min-height: calc(100vh - 70px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            padding: 70px 20px 40px;
             text-align: center;
-            padding: 70px 20px;
-            position: relative;
-            overflow: hidden;
+            max-width: 1050px;
+            margin: 0 auto;
         }
 
-        /* Background glow */
-        .hero::before {
-            content: "";
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: rgba(0, 119, 255, 0.13);
-            filter: blur(100px);
-            border-radius: 50%;
-            top: -200px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .hero-content {
-            position: relative;
-            max-width: 950px;
-        }
-
-        .hero h1 {
-            font-size: clamp(60px, 9vw, 115px);
-            font-style: italic;
-            font-weight: 800;
-            letter-spacing: -4px;
-            margin-bottom: 15px;
-        }
-
-        .hero h1 span {
-            color: #168cff;
-        }
-
-        .tagline {
-            font-size: clamp(25px, 3vw, 40px);
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            color: #34d399;
+            font-size: 13px;
             font-weight: 700;
+            letter-spacing: 0.5px;
             margin-bottom: 20px;
         }
 
-        .tagline span {
-            color: #168cff;
+        .hero h1 {
+            font-size: 50px;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+            background: linear-gradient(180deg, #ffffff 40%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .description {
-            color: #aebdce;
-            font-size: 18px;
-            margin-bottom: 45px;
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        /* FEATURES */
-        .features {
+        .hero p {
+            color: #94a3b8;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 720px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-actions {
             display: flex;
+            align-items: center;
             justify-content: center;
-            gap: 20px;
+            gap: 16px;
             flex-wrap: wrap;
             margin-bottom: 50px;
         }
 
-        .feature {
-            width: 180px;
-            padding: 25px 15px;
-            background: rgba(255,255,255,0.045);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 15px;
+        .btn-primary {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+            transition: all 0.25s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+
+        .btn-secondary {
+            background: rgba(11, 26, 20, 0.8);
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            transition: all 0.25s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #10b981;
+            color: #10b981;
+            transform: translateY(-2px);
+            background: rgba(11, 26, 20, 1);
+        }
+
+        /* LIVE INTERACTIVE MINI CHALLENGE (HERO SANDBOX) */
+        .interactive-sandbox {
+            max-width: 780px;
+            margin: 0 auto 60px;
+            background: rgba(11, 26, 20, 0.85);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: left;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sandbox-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #34d399;
+        }
+
+        .term-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .term-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .sandbox-refresh-btn {
+            background: rgba(6, 17, 13, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sandbox-refresh-btn:hover {
+            background: rgba(16, 185, 129, 0.2);
+            color: white;
+            border-color: #10b981;
+        }
+
+        .sandbox-code-preview {
+            background: rgba(6, 17, 13, 0.9);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 12px;
+            padding: 16px 18px;
+            font-family: "JetBrains Mono", Consolas, monospace;
+            font-size: 14px;
+            color: #e2e8f0;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .sandbox-q-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 14px;
+        }
+
+        .sandbox-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .sandbox-opt {
+            background: rgba(6, 17, 13, 0.6);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 12px 14px;
+            border-radius: 10px;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sandbox-opt:hover {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.15);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .sandbox-opt.is-correct {
+            border-color: #10b981 !important;
+            background: rgba(16, 185, 129, 0.25) !important;
+            color: #6ee7b7 !important;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.3) !important;
+        }
+
+        .sandbox-opt.is-wrong {
+            border-color: #ef4444 !important;
+            background: rgba(239, 68, 68, 0.2) !important;
+            color: #fca5a5 !important;
+        }
+
+        .sandbox-feedback {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+            margin-top: 10px;
+        }
+
+        .sandbox-feedback.correct {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+        }
+
+        .sandbox-feedback.wrong {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+
+        /* PLATFORM STATS */
+        .stats-strip {
+            max-width: 950px;
+            margin: 0 auto 70px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            padding: 0 20px;
+        }
+
+        .stat-card {
+            background: rgba(11, 26, 20, 0.7);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 16px;
+            padding: 22px 18px;
+            text-align: center;
             backdrop-filter: blur(10px);
-            transition: 0.3s;
+            transition: 0.2s;
         }
 
-        .feature:hover {
-            transform: translateY(-7px);
-            border-color: #168cff;
-            background: rgba(22,140,255,0.08);
+        .stat-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
         }
 
-        .feature-icon {
-            font-size: 35px;
+        .stat-card .num {
+            font-size: 28px;
+            font-weight: 900;
+            color: #10b981;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .lbl {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        /* INTERACTIVE TOPIC EXPLORER & SEARCH */
+        .explorer-section {
+            max-width: 1050px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+
+        .explorer-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .explorer-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+
+        .explorer-header p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .filter-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-tab {
+            background: rgba(11, 26, 20, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #94a3b8;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-tab:hover {
+            color: white;
+            border-color: #10b981;
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border-color: #10b981;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .search-box-wrap {
+            position: relative;
+            flex-grow: 1;
+            max-width: 380px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(11, 26, 20, 0.85);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 10px 16px 10px 38px;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #34d399;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        /* DYNAMIC TOPICS GRID */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .topic-chip {
+            background: rgba(11, 26, 20, 0.75);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .topic-chip:hover {
+            transform: translateY(-4px);
+            border-color: #10b981;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+            background: rgba(11, 26, 20, 0.95);
+        }
+
+        .chip-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             margin-bottom: 12px;
         }
 
-        .feature h3 {
-            font-size: 16px;
-            line-height: 1.4;
+        .chip-icon {
+            font-size: 28px;
         }
 
-        /* MAIN BUTTON */
-        .main-btn {
-            display: inline-flex;
+        .chip-lang {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 9999px;
+            background: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .chip-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+
+        .chip-count {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+        }
+
+        .chip-action {
+            display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 18px 45px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #168cff, #0066ff);
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
-            box-shadow: 0 10px 35px rgba(0, 119, 255, 0.25);
-            transition: 0.3s;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: #10b981;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .main-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 45px rgba(0, 119, 255, 0.4);
-        }
-
-        .quote {
+        /* CREATOR CREDIT & QUOTE BANNER */
+        .credit-banner {
+            text-align: center;
             margin-top: 40px;
-            color: #dbe5ef;
-            font-size: 16px;
+            padding: 26px 20px;
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .credit-banner .quote {
+            color: #94a3b8;
+            font-size: 14px;
             font-style: italic;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
         }
 
-        .line {
-            width: 45px;
-            height: 3px;
-            background: #168cff;
-            margin: 15px auto 0;
-            border-radius: 10px;
+        .credit-banner .credit {
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 600;
         }
-      /* MOBILE */
-@media (max-width: 700px) {
 
-    nav {
-        padding: 0 12px;
-        height: 70px;
-    }
+        .credit-banner .credit span {
+            color: #10b981;
+            font-weight: 800;
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
 
-    .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
 
-    .nav-links a {
-        font-size: 12px;
-        white-space: nowrap;
-    }
+        footer a {
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+        }
 
-    .start-btn {
-        display: none;
-    }
-
-    .hero {
-        padding: 50px 20px;
-    }
-
-    .hero h1 {
-        font-size: 65px;
-        letter-spacing: -2px;
-    }
-
-    .tagline {
-        font-size: 25px;
-    }
-
-    .description {
-        font-size: 16px;
-    }
-
-    .feature {
-        width: 145px;
-    }
-}
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .sandbox-options { grid-template-columns: 1fr; }
+            .stats-strip { grid-template-columns: repeat(2, 1fr); }
+            .filter-toolbar { flex-direction: column; align-items: stretch; }
+            .search-box-wrap { max-width: 100%; }
+            .nav-links { display: none; }
+        }
     </style>
 </head>
-
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- NAVBAR -->
     <nav>
-
-        <div class="logo">
-            <div class="logo-icon">🎓</div>
-            <span>EG<span>XM</span></span>
-        </div>
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>EGXM</span>
+        </a>
 
         <div class="nav-links">
-            <a href="#">Home</a>
+            <a href="index.html" style="color: #10b981;">Home</a>
             <a href="subjects.html">Subjects</a>
             <a href="about.html">About</a>
+            <a href="subjects.html" class="start-btn">Start Quiz</a>
         </div>
-
-        <a href="subjects.html" class="start-btn">
-    Start Quiz
-</a>
-
     </nav>
 
-
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero">
-
-        <div class="hero-content">
-
-            <h1>
-                EG<span>XM</span>
-            </h1>
-
-            <div class="tagline">
-                Kuch To Kar.
-                <span>To Perform Kal.</span>
-            </div>
-
-            <p class="description">
-                Topic-wise practice .
-            </p>
-
-
-            <!-- FEATURES -->
-            <div class="features">
-
-                <div class="feature">
-                    <div class="feature-icon">📖</div>
-                    <h3>Topic-wise<br>Questions</h3>
-                </div>
-
-                
-
-            
-
-               
-            </div>
-
-
-            <!-- START QUIZ -->
-           <a href="subjects.html" class="main-btn">
-    Start Quiz
-    <span>→</span>
-</a>
-
-
-            <p class="quote">
-                "THORA TO MEHNAT KRLE, BAKI TO EGXM KRDEGA" - EGXM
-            </p>
-
-            <div class="line"></div>
-
+        <div class="hero-pill">
+            <span>⚡ INTERACTIVE CODING QUIZZES</span>
+        </div>
+        <h1>Master C & Python Programming With <br><span class="highlight">Interactive Practice</span></h1>
+        <p>Test your knowledge across 950+ curated multiple choice questions with instant answer explanations, real-time feedback, and comprehensive topic reviews.</p>
+        
+        <div class="hero-actions">
+            <a href="subjects.html" class="btn-primary">Explore All Subjects</a>
+            <a href="#explorer" class="btn-secondary">Search Topics ↓</a>
         </div>
 
+        <!-- LIVE INTERACTIVE MINI CHALLENGE (INSTANT PRACTICE) -->
+        <div class="interactive-sandbox">
+            <div class="sandbox-top">
+                <div class="terminal-header">
+                    <div class="term-dots">
+                        <span class="term-dot dot-red"></span>
+                        <span class="term-dot dot-yellow"></span>
+                        <span class="term-dot dot-green"></span>
+                    </div>
+                    <span>terminal@egxm: quick-challenge</span>
+                </div>
+                <button class="sandbox-refresh-btn" onclick="loadNextSandboxQuestion()">
+                    <span>🔄 Next Question</span>
+                </button>
+            </div>
+
+            <div class="sandbox-code-preview" id="sandboxCode">
+                printf("%d", 10 % 3);
+            </div>
+
+            <div class="sandbox-q-text" id="sandboxQuestionText">
+                What will be the output of the code above?
+            </div>
+
+            <div class="sandbox-options" id="sandboxOptions">
+                <!-- Dynamically populated options -->
+            </div>
+
+            <div class="sandbox-feedback" id="sandboxFeedback"></div>
+        </div>
     </section>
 
+    <!-- STATS STRIP -->
+    <div class="stats-strip">
+        <div class="stat-card">
+            <span class="num" id="stat1">950+</span>
+            <span class="lbl">Practice Questions</span>
+        </div>
+        <div class="stat-card">
+            <span class="num" id="stat2">16</span>
+            <span class="lbl">Core Topics</span>
+        </div>
+        <div class="stat-card">
+            <span class="num">Instant</span>
+            <span class="lbl">Color-Coded Feedback</span>
+        </div>
+        <div class="stat-card">
+            <span class="num">100%</span>
+            <span class="lbl">Free Forever</span>
+        </div>
+    </div>
 
-    <!-- JAVASCRIPT -->
+    <!-- INTERACTIVE TOPIC EXPLORER & INSTANT FILTER -->
+    <section class="explorer-section" id="explorer">
+        <div class="explorer-header">
+            <h2>Explore Topics & Launch Quizzes</h2>
+            <p>Filter by language or search directly to jump right into any topic</p>
+        </div>
+
+        <div class="filter-toolbar">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterTopics('all', this)">All (16)</button>
+                <button class="filter-tab" onclick="filterTopics('c', this)">📘 C Language (10)</button>
+                <button class="filter-tab" onclick="filterTopics('python', this)">🐍 Python (6)</button>
+            </div>
+
+            <div class="search-box-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="topicSearchInput" class="search-input" placeholder="Search topics (e.g. Pointers, Loops, Strings)..." oninput="handleTopicSearch()">
+            </div>
+        </div>
+
+        <div class="interactive-grid" id="topicsGrid">
+            <!-- Dynamically populated with topic cards -->
+        </div>
+    </section>
+
+    <!-- CREATOR CREDIT -->
+    <div class="credit-banner">
+        <p class="quote">"THORA TO MEHNAT KRLE, BAKI TO EGXM KRDEGA" - EGXM</p>
+        <p class="credit">Created with ❤️ by <span>Shubham Kumar</span></p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 🎓 EGXM. Built for learning.</p>
+        <p style="margin-top: 10px;">
+            <a href="subjects.html">Subjects</a>
+            <a href="c-topics.html">C Topics</a>
+            <a href="python-topics.html">Python Topics</a>
+            <a href="about.html">About</a>
+        </p>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPT -->
     <script>
+        // 1. Topic Database for the Interactive Explorer
+        const allTopics = [
+            { id: "basics", name: "Basics", lang: "c", langName: "C Language", count: 100, icon: "📘" },
+            { id: "variables", name: "Variables & Data Types", lang: "c", langName: "C Language", count: 100, icon: "🔢" },
+            { id: "operators", name: "Operators", lang: "c", langName: "C Language", count: 100, icon: "➕" },
+            { id: "input-output", name: "Input / Output", lang: "c", langName: "C Language", count: 50, icon: "⌨️" },
+            { id: "if-else", name: "If-Else & Switch", lang: "c", langName: "C Language", count: 50, icon: "🔀" },
+            { id: "loops", name: "Loops", lang: "c", langName: "C Language", count: 50, icon: "🔄" },
+            { id: "functions", name: "Functions & Recursion", lang: "c", langName: "C Language", count: 50, icon: "⚙️" },
+            { id: "structures", name: "Structures & Unions", lang: "c", langName: "C Language", count: 50, icon: "🧩" },
+            { id: "arrays-strings", name: "Arrays & Strings", lang: "c", langName: "C Language", count: 50, icon: "📚" },
+            { id: "pointers", name: "Pointers & Memory", lang: "c", langName: "C Language", count: 50, icon: "🎯" },
+            { id: "py-basics", name: "Basics & Variables", lang: "python", langName: "Python", count: 50, icon: "🐍" },
+            { id: "py-operators", name: "Operators & Expressions", lang: "python", langName: "Python", count: 50, icon: "⚡" },
+            { id: "py-control-flow", name: "If-Else & Loops", lang: "python", langName: "Python", count: 50, icon: "🔀" },
+            { id: "py-strings", name: "Strings & Slicing", lang: "python", langName: "Python", count: 50, icon: "🔤" },
+            { id: "py-lists-tuples", name: "Lists & Tuples", lang: "python", langName: "Python", count: 50, icon: "📋" },
+            { id: "py-dicts-sets", name: "Dictionaries & Sets", lang: "python", langName: "Python", count: 50, icon: "📚" }
+        ];
 
-        function startQuiz() {
+        let currentLangFilter = "all";
 
-            alert("Quiz section coming next! 🚀");
+        function renderTopics(list) {
+            const container = document.getElementById("topicsGrid");
+            if (list.length === 0) {
+                container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 40px;">No topics matched your search. Try another keyword!</div>`;
+                return;
+            }
 
-            // Later we will replace this with:
-            // window.location.href = "subjects.html";
-
+            container.innerHTML = list.map(t => `
+                <a href="quiz.html?topic=${t.id}" class="topic-chip">
+                    <div>
+                        <div class="chip-top">
+                            <span class="chip-icon">${t.icon}</span>
+                            <span class="chip-lang">${t.langName}</span>
+                        </div>
+                        <h4 class="chip-title">${t.name}</h4>
+                        <div class="chip-count">${t.count} Questions</div>
+                    </div>
+                    <div class="chip-action">
+                        <span>Start Practice</span>
+                        <span>→</span>
+                    </div>
+                </a>
+            `).join("");
         }
 
-    </script>
+        function filterTopics(lang, btn) {
+            currentLangFilter = lang;
+            document.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            handleTopicSearch();
+        }
 
+        function handleTopicSearch() {
+            const query = document.getElementById("topicSearchInput").value.toLowerCase().trim();
+            let filtered = allTopics;
+
+            if (currentLangFilter !== "all") {
+                filtered = filtered.filter(t => t.lang === currentLangFilter);
+            }
+
+            if (query) {
+                filtered = filtered.filter(t => t.name.toLowerCase().includes(query) || t.langName.toLowerCase().includes(query));
+            }
+
+            renderTopics(filtered);
+        }
+
+        // 2. Interactive Sandbox Mini Challenges Pool
+        const sandboxPool = [
+            {
+                code: 'int a = 10, b = 3;\nprintf("%d", a % b);',
+                q: "What will be printed by this C statement?",
+                options: ["1", "3", "0", "3.33"],
+                ans: 0,
+                exp: "✓ Correct! In C, % is the modulus operator which returns the remainder (10 % 3 = 1)."
+            },
+            {
+                code: 'x = [1, 2, 3]\nprint(x * 2)',
+                q: "What does this Python code output?",
+                options: ["[2, 4, 6]", "[1, 2, 3, 1, 2, 3]", "[[1, 2, 3], [1, 2, 3]]", "TypeError"],
+                ans: 1,
+                exp: "✓ Correct! In Python, multiplying a list replicates its elements instead of math multiplication."
+            },
+            {
+                code: 'int a = 5;\nprintf("%d", a++);',
+                q: "What is printed by post-increment in C?",
+                options: ["6", "5", "Undefined", "7"],
+                ans: 1,
+                exp: "✓ Correct! a++ is post-increment: the current value (5) is used first, then a becomes 6."
+            },
+            {
+                code: 's = "hello"\nprint(s[::-1])',
+                q: "What does this slice operation produce in Python?",
+                options: ["'hello'", "'olleh'", "'h'", "SyntaxError"],
+                ans: 1,
+                exp: "✓ Correct! [::-1] step is -1, which reverses the string to 'olleh'."
+            },
+            {
+                code: 'int x = 5 / 2;\nprintf("%d", x);',
+                q: "What does integer division in C output?",
+                options: ["2.5", "2", "3", "2.0"],
+                ans: 1,
+                exp: "✓ Correct! In C, integer divided by integer truncates the decimal part, resulting in 2."
+            }
+        ];
+
+        let currentSandboxIdx = 0;
+        let sandboxAnswered = false;
+
+        function loadSandboxQuestion(idx) {
+            sandboxAnswered = false;
+            const q = sandboxPool[idx];
+            document.getElementById("sandboxCode").innerText = q.code;
+            document.getElementById("sandboxQuestionText").innerText = q.q;
+
+            const optContainer = document.getElementById("sandboxOptions");
+            optContainer.innerHTML = "";
+
+            const feedback = document.getElementById("sandboxFeedback");
+            feedback.style.display = "none";
+
+            q.options.forEach((optText, i) => {
+                const btn = document.createElement("div");
+                btn.className = "sandbox-opt";
+                btn.innerHTML = `<span style="opacity: 0.6;">${String.fromCharCode(65 + i)})</span> <span>${optText}</span>`;
+                btn.onclick = () => selectSandboxAnswer(i);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function selectSandboxAnswer(selectedIdx) {
+            if (sandboxAnswered) return;
+            sandboxAnswered = true;
+
+            const q = sandboxPool[currentSandboxIdx];
+            const optBtns = document.querySelectorAll(".sandbox-opt");
+            const feedback = document.getElementById("sandboxFeedback");
+
+            optBtns.forEach((btn, i) => {
+                if (i === q.ans) {
+                    btn.classList.add("is-correct");
+                } else if (i === selectedIdx) {
+                    btn.classList.add("is-wrong");
+                }
+            });
+
+            if (selectedIdx === q.ans) {
+                feedback.className = "sandbox-feedback correct";
+                feedback.innerHTML = `<span>${q.exp}</span> <a href="subjects.html" style="color: white; text-decoration: underline; font-size: 12px; margin-left: 10px;">Take full quiz →</a>`;
+            } else {
+                feedback.className = "sandbox-feedback wrong";
+                feedback.innerHTML = `<span>✗ Incorrect. Correct answer: ${q.options[q.ans]}</span> <span onclick="loadNextSandboxQuestion()" style="cursor: pointer; text-decoration: underline; font-size: 12px;">Try Next →</span>`;
+            }
+        }
+
+        function loadNextSandboxQuestion() {
+            currentSandboxIdx = (currentSandboxIdx + 1) % sandboxPool.length;
+            loadSandboxQuestion(currentSandboxIdx);
+        }
+
+        // Initialize on load
+        document.addEventListener("DOMContentLoaded", () => {
+            renderTopics(allTopics);
+            loadSandboxQuestion(0);
+        });
+    </script>
 </body>
 </html>
